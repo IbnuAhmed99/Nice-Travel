@@ -57,7 +57,7 @@ export default function Home() {
         <div className="about-copy"><div className="eyebrow">THE NICE TRAVEL DIFFERENCE</div><h2>Good journeys<br />start with <span>good people.</span></h2><p>Travel should feel exciting, not complicated. We bring thoughtful planning, practical guidance and personal support together, so you can focus on the moments ahead.</p><div className="benefit-list">{benefits.map(([title, text], i) => <div className="benefit" key={title}><span>0{i + 1}</span><div><b>{title}</b><p>{text}</p></div></div>)}</div></div>
       </section>
 
-      <section className="contact section" id="contact"><div><div className="eyebrow">LET'S PLAN WHAT'S NEXT</div><h2>Your next journey<br />begins <span>right here.</span></h2><p>Share your travel plans with us and let&apos;s take the first step together.</p></div><Link className="button-light" href="/contact">Talk to Nice Travel <span>↗</span></Link><div className="contact-orbit" /></section>
+      <section className="contact section" id="contact"><div><div className="eyebrow">LET&apos;S PLAN WHAT&apos;S NEXT</div><h2>Your next journey<br />begins <span>right here.</span></h2><p>Share your travel plans with us and let&apos;s take the first step together.</p></div><Link className="button-light" href="/contact">Talk to Nice Travel <span>↗</span></Link><div className="contact-orbit" /></section>
 
       <footer><Link href="/" className="footer-logo"><Image src="/nice-travel-logo.svg" alt="Nice Tour and Travel" width={160} height={52} /></Link><span>Travel further. Feel closer.</span><span>© {new Date().getFullYear()} Nice Tour &amp; Travel. All rights reserved.</span></footer>
     </main>
