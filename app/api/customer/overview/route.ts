@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {requireRole} from "@/lib/auth";import {db} from "@/lib/db";
+export async function GET(){try{const s=await requireRole("customer");const r=await db().query("SELECT booking_reference,service_type,status,total_amount,currency,created_at FROM bookings b JOIN customers c ON c.id=b.customer_id WHERE c.user_id=$1 ORDER BY b.created_at DESC LIMIT 25",[s.id]);return NextResponse.json({bookings:r.rows})}catch{return NextResponse.json({error:"Unauthorized"},{status:401})}}
