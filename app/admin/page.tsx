@@ -1,35 +1,3 @@
-import Image from "next/image";
-import Link from "next/link";
-
-const modules = [
-  ["Bookings", "Manage customer reservations", "✈"],
-  ["Customers", "Customer records and enquiries", "♙"],
-  ["Travel packages", "Create and manage offers", "▧"],
-  ["Visa & Umrah", "Track applications and journeys", "☾"],
-  ["Finance", "Payments, invoices and reports", "◈"],
-  ["Team & partners", "Employees, partners and access", "♧"],
-];
-
-export default function AdminPage() {
-  return <main className="admin-shell">
-    <aside className="admin-sidebar">
-      <Link href="/" className="brand-logo" aria-label="Nice Travel home"><Image src="/nice-travel-logo.svg" alt="Nice Tour and Travel" width={185} height={60} /></Link>
-      <div className="admin-label">WORKSPACE</div>
-      <a className="side-link active" href="#overview"><span>⌂</span> Overview</a>
-      <a className="side-link" href="#modules"><span>▦</span> Business modules</a>
-      <a className="side-link" href="#setup"><span>⚙</span> Setup checklist</a>
-      <div className="sidebar-bottom"><span className="status-dot" /> Workspace foundation<br /><small>Initial setup preview</small></div>
-    </aside>
-    <section className="admin-main">
-      <header className="admin-top"><span>Nice Travel <b> / </b> Workspace overview</span><Link href="/">View public website ↗</Link></header>
-      <div className="admin-content" id="overview">
-        <div className="eyebrow">NICE TRAVEL WORKSPACE</div>
-        <h1>Welcome back. <em>Let&apos;s get moving.</em></h1>
-        <p className="admin-intro">Your travel business, organised in one place. This preview shows the planned workspace structure.</p>
-        <div className="setup-banner" id="setup"><span className="banner-icon">✦</span><div><b>Your workspace is taking shape</b><p>Connect the production database and configure secure team access to activate live business operations.</p></div><span className="setup-pill">FOUNDATION PREVIEW</span></div>
-        <div className="admin-section-head" id="modules"><div><div className="eyebrow">BUSINESS OPERATIONS</div><h2>Everything in one workspace</h2></div><span>6 core areas planned</span></div>
-        <div className="module-grid">{modules.map(([title, desc, icon]) => <article className="module-card" key={title}><span className="module-icon">{icon}</span><h3>{title}</h3><p>{desc}</p><span className="module-state">Planned module · Not yet active</span></article>)}</div>
-      </div>
-    </section>
-  </main>;
-}
+"use client";import {useEffect,useState} from "react";import Link from "next/link";
+type Stats={users?:{total:number;customers:number;partners:number};partners?:{total:number;pending:number};commissions?:{pending:string;approved:string;paid:string};analytics?:{total:number;page_views:number;referral_clicks:number};bookings?:{total:number;confirmed:number}};
+export default function Admin(){const [s,setS]=useState<Stats>({});const [commission,setCommission]=useState(2000);const [markup,setMarkup]=useState(10);const [refreshMinutes,setRefreshMinutes]=useState(50);const [notice,setNotice]=useState("");const [error,setError]=useState("");useEffect(()=>{fetch("/api/admin/overview").then(async r=>{if(!r.ok)throw Error("Admin sign-in required. Your administrator account must be provisioned first.");setS(await r.json())}).catch(e=>setError(e.message));fetch("/api/admin/settings").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;setCommission(Number(d["affiliate.commission_per_qualified_customer"]??2000));setMarkup(Number(d["supplier.default_markup_percent"]??10));setRefreshMinutes(Number(d["supplier.refresh_interval_minutes"]??50))})},[]);async function save(){setNotice("");const r=await fetch("/api/admin/settings",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({commission,markup,refreshMinutes})});const d=await r.json();setNotice(r.ok?"Settings saved successfully.":d.error||"Unable to save settings.")}return <main className="admin-shell"><aside className="admin-sidebar"><Link href="/" className="brand-logo"><img src="/nice-travel-logo.svg" alt="Nice Travel"/></Link><div className="admin-label">CONTROL CENTER</div><a className="side-link active" href="#overview">◫ Overview</a><a className="side-link" href="#settings">⚙ Business settings</a><a className="side-link" href="#activity">◷ Activity</a><div className="sidebar-bottom">NICE PLC · ADMINISTRATION</div></aside><section className="admin-main"><header className="admin-top"><span>Nice Travel / Admin dashboard</span><Link href="/">View website ↗</Link></header><div className="admin-content" id="overview"><div className="eyebrow">BUSINESS INTELLIGENCE</div><h1>Admin <em>control center</em></h1><p className="admin-intro">Manage the business rules and monitor activity across Nice Travel.</p>{error&&<div className="portal-alert">{error}</div>}<div className="portal-stats"><article><small>REGISTERED USERS</small><b>{s.users?.total??"—"}</b></article><article><small>ACTIVE PARTNERS</small><b>{s.partners?.total??"—"}</b></article><article><small>REFERRAL CLICKS</small><b>{s.analytics?.referral_clicks??"—"}</b></article><article><small>BOOKINGS</small><b>{s.bookings?.total??"—"}</b></article></div><div className="portal-stats"><article><small>COMMISSIONS PENDING</small><b>{s.commissions?.pending??"—"} ETB</b></article><article><small>COMMISSIONS APPROVED</small><b>{s.commissions?.approved??"—"} ETB</b></article><article><small>COMMISSIONS PAID</small><b>{s.commissions?.paid??"—"} ETB</b></article><article><small>PAGE VIEWS</small><b>{s.analytics?.page_views??"—"}</b></article></div><div className="admin-section-head" id="settings"><div><div className="eyebrow">LIVE BUSINESS RULES</div><h2>Pricing & commission settings</h2></div></div><div className="portal-panel settings-panel"><p>Change these values without modifying application code.</p><label>Partner commission per qualified referral (ETB)<input type="number" min="0" value={commission} onChange={e=>setCommission(Number(e.target.value))}/></label><label>Supplier price markup (%)<input type="number" min="0" max="1000" step=".1" value={markup} onChange={e=>setMarkup(Number(e.target.value))}/></label><label>Supplier refresh interval (minutes)<input type="number" min="5" max="1440" value={refreshMinutes} onChange={e=>setRefreshMinutes(Number(e.target.value))}/></label><button onClick={save}>Save business settings</button>{notice&&<p role="status">{notice}</p>}</div><div className="admin-section-head" id="activity"><div><div className="eyebrow">OPERATIONS</div><h2>Platform modules</h2></div></div><div className="module-grid">{[["Customers","Accounts and registrations"],["Affiliate partners","Applications, referral codes and payouts"],["Bookings","Customer travel requests and status"],["Payments","Chapa transactions and verification"],["Supplier pricing","Connected feeds and price history"],["Analytics","Traffic sources and conversion events"]].map(([a,b])=><article className="module-card" key={a}><span className="module-icon">✦</span><h3>{a}</h3><p>{b}</p></article>)}</div></div></section></main>}
