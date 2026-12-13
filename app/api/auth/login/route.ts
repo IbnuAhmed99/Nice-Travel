@@ -1,0 +1,2 @@
+import {NextRequest,NextResponse} from "next/server";import {z} from "zod";import {authenticate} from "@/lib/auth";
+export async function POST(req:NextRequest){try{const v=z.object({email:z.email(),password:z.string().min(1)}).parse(await req.json());const s=await authenticate(v.email,v.password);if(!s)return NextResponse.json({error:"Email or password is incorrect"},{status:401});return NextResponse.json({ok:true,role:s.role})}catch{return NextResponse.json({error:"Invalid login request"},{status:400})}}
