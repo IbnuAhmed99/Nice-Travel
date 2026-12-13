@@ -55,7 +55,7 @@ export default function Home() {
 
       <section className="about section" id="about"><div className="about-visual"><div className="about-circle">N<span>✦</span></div><div className="about-tag">TRAVEL WITH PURPOSE</div></div><div className="about-copy"><div className="eyebrow">THE NICE TRAVEL DIFFERENCE</div><h2>Good journeys<br />begin with <em>good people.</em></h2><p>Travel should feel exciting, not complicated. Nice Travel brings helpful guidance, thoughtful planning and dependable support together, so you can focus on what matters most.</p><div className="highlight-list">{highlights.map(([title, text]) => <div className="highlight" key={title}><span>✓</span><div><b>{title}</b><p>{text}</p></div></div>)}</div></div></section>
 
-      <section className="contact section" id="contact"><div><div className="eyebrow">LET'S GET YOU GOING</div><h2>Your next journey<br /><em>starts with a hello.</em></h2><p>Tell us where you want to go. We'll help you explore the next steps.</p></div><a className="button-light" href="mailto:hello@nicetravel.example">Contact Nice Travel <span>↗</span></a></section>
+      <section className="contact section" id="contact"><div><div className="eyebrow">LET'S GET YOU GOING</div><h2>Your next journey<br /><em>starts with a hello.</em></h2><p>Tell us where you want to go. We'll help you explore the next steps.</p></div><a className="button-light" href="/contact">Contact Nice Travel <span>↗</span></a></section>
 
       <footer><Link href="/" className="brand footer-brand"><span className="brand-mark">N</span><span> NICE <b>TRAVEL</b></span></Link><span>Travel further. Feel closer.</span><span>© {new Date().getFullYear()} Nice Travel. All rights reserved.</span></footer>
     </main>
